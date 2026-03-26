@@ -1,0 +1,18 @@
+[build]
+  builder = "nixpacks"
+
+[phases.setup]
+  nixPkgs = ["...", "python311"]
+
+[phases.install]
+  cmds = [
+    "composer install --optimize-autoloader --no-dev",
+    "npm install",
+    "pip install -r python/requirements.txt"
+  ]
+
+[phases.build]
+  cmds = [
+    "npm run build",
+    "php artisan optimize"
+  ]
